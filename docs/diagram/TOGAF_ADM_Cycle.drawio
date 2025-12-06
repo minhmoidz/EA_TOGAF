@@ -1,0 +1,94 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36" version="29.2.4">
+  <diagram name="EduHealth TOGAF ADM Cycle" id="EduHealth_ADM_V1">
+    <mxGraphModel dx="864" dy="1676" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;fontSize=24;fontStyle=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;" value="TOGAF ADM Cycle – Dự án EduHealth" vertex="1">
+          <mxGeometry height="40" width="800" x="430" y="-80" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" style="text;fontSize=14;strokeColor=none;fillColor=none;align=center;verticalAlign=top;" value="Quy trình Phát triển Kiến trúc: Giáo dục Số &amp; Y tế Học đường (Digital Education &amp; School Health)" vertex="1">
+          <mxGeometry height="30" width="800" x="390" y="-30" as="geometry" />
+        </mxCell>
+        <mxCell id="vision" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;" value="&lt;b&gt;Architecture Vision (A)&lt;/b&gt;&lt;br&gt;&lt;br&gt;Nền tảng Giáo dục &amp; Y tế Số&lt;br&gt;Tuân thủ Nghị định 13/2023&lt;br&gt;AI Tư vấn &amp; Bảo mật Trẻ em&lt;br&gt;Mô hình Dual-Zone Data" vertex="1">
+          <mxGeometry height="300" width="300" x="650" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="prelim" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=center;verticalAlign=middle;" value="&lt;b&gt;Preliminary Phase&lt;/b&gt;&lt;br&gt;• Thiết lập Quản trị (Governance)&lt;br&gt;• Xác định Bên liên quan (Stakeholders)&lt;br&gt;• Nguyên tắc: &quot;Child Safety First&quot;&lt;br&gt;• Đánh giá năng lực hiện tại" vertex="1">
+          <mxGeometry height="120" width="220" x="250" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="busArch" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;align=center;verticalAlign=middle;" value="&lt;b&gt;Business Architecture (B)&lt;/b&gt;&lt;br&gt;• Dịch vụ Học tập (LMS Services)&lt;br&gt;• Quy trình Tư vấn Y tế (Consultation)&lt;br&gt;• Kiểm duyệt Nội dung (Content QA)&lt;br&gt;• Mô hình Freemium" vertex="1">
+          <mxGeometry height="120" width="220" x="1130" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="isArch" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;align=center;verticalAlign=middle;" value="&lt;b&gt;Information Systems (C)&lt;/b&gt;&lt;br&gt;• Kiến trúc Dữ liệu Phân vùng&lt;br&gt;• Secure Health Vault (Mã hóa)&lt;br&gt;• Ứng dụng Mobile &amp; Web&lt;br&gt;• Tích hợp AI Chatbot" vertex="1">
+          <mxGeometry height="120" width="220" x="1280" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="techArch" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=center;verticalAlign=middle;" value="&lt;b&gt;Technology Architecture (D)&lt;/b&gt;&lt;br&gt;• Cloud Native (AWS/Azure)&lt;br&gt;• AI Engine (Dialogflow/LLM)&lt;br&gt;• Microservices Runtime (K8s)&lt;br&gt;• Security: WAF, IAM, Encryption" vertex="1">
+          <mxGeometry height="120" width="220" x="1130" y="830" as="geometry" />
+        </mxCell>
+        <mxCell id="opps" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=center;verticalAlign=middle;" value="&lt;b&gt;Opportunities &amp; Solutions (E)&lt;/b&gt;&lt;br&gt;• MVP: Thí điểm 3 tỉnh thành&lt;br&gt;• Lộ trình triển khai 3 giai đoạn&lt;br&gt;• Hợp tác đối tác Y tế (Partnership)&lt;br&gt;• Đánh giá mua vs Tự xây dựng" vertex="1">
+          <mxGeometry height="120" width="220" x="690" y="950" as="geometry" />
+        </mxCell>
+        <mxCell id="migration" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;align=center;verticalAlign=middle;" value="&lt;b&gt;Migration Planning (F)&lt;/b&gt;&lt;br&gt;• Kế hoạch Triển khai (Rollout Plan)&lt;br&gt;• Chuyển đổi dữ liệu (Data Migration)&lt;br&gt;• Quản lý rủi ro triển khai&lt;br&gt;• Đào tạo người dùng" vertex="1">
+          <mxGeometry height="120" width="220" x="250" y="830" as="geometry" />
+        </mxCell>
+        <mxCell id="governance" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=center;verticalAlign=middle;" value="&lt;b&gt;Implementation Governance (G)&lt;/b&gt;&lt;br&gt;• Hội đồng Kiến trúc (Arch Board)&lt;br&gt;• Kiểm toán Tuân thủ (Audit)&lt;br&gt;• Đánh giá KPI Bảo mật&lt;br&gt;• Giám sát SLA Hệ thống" vertex="1">
+          <mxGeometry height="120" width="220" x="100" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="change" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffccbc;strokeColor=#e65100;align=center;verticalAlign=middle;" value="&lt;b&gt;Change Management (H)&lt;/b&gt;&lt;br&gt;• Vòng lặp phản hồi (User Feedback)&lt;br&gt;• Cập nhật Kiến thức Y khoa&lt;br&gt;• Nâng cấp AI Model&lt;br&gt;• DevOps &amp; CI/CD" vertex="1">
+          <mxGeometry height="120" width="220" x="690" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c1" edge="1" parent="1" source="prelim" style="endArrow=classic;html=1;dashed=1;entryX=0.25;entryY=0.06;exitX=1;exitY=1;" target="vision">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" edge="1" parent="1" source="vision" style="endArrow=classic;html=1;dashed=1;exitX=0.93;exitY=0.25;entryX=0;entryY=1;" target="busArch">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" edge="1" parent="1" source="busArch" style="endArrow=classic;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="isArch">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" edge="1" parent="1" source="isArch" style="endArrow=classic;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="techArch">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" edge="1" parent="1" source="vision" style="endArrow=classic;html=1;dashed=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="isArch">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" edge="1" parent="1" source="vision" style="endArrow=classic;html=1;dashed=1;exitX=0.75;exitY=0.93;entryX=0;entryY=0;" target="techArch">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" edge="1" parent="1" source="techArch" style="endArrow=classic;html=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" target="opps">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" edge="1" parent="1" source="opps" style="endArrow=classic;html=1;dashed=1;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="vision">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" edge="1" parent="1" source="opps" style="endArrow=classic;html=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" target="migration">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" edge="1" parent="1" source="migration" style="endArrow=classic;html=1;dashed=1;exitX=0.5;exitY=0;entryX=0.07;exitY=0.75;" target="vision">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" edge="1" parent="1" source="migration" style="endArrow=classic;html=1;exitX=0;exitY=0;entryX=0.5;entryY=1;" target="governance">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" edge="1" parent="1" source="governance" style="endArrow=classic;html=1;dashed=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="vision">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" edge="1" parent="1" source="governance" style="endArrow=classic;html=1;exitX=0.5;exitY=0;entryX=0;entryY=1;" target="change">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" edge="1" parent="1" source="change" style="endArrow=classic;html=1;dashed=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="vision">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" edge="1" parent="1" source="change" style="endArrow=classic;html=1;dashed=1;exitX=0;exitY=0.5;entryX=1;entryY=0.25;" target="prelim">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" edge="1" parent="1" source="prelim" style="endArrow=classic;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="busArch">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="focus" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;align=left;spacingLeft=10;" value="&lt;b&gt;Các Trọng tâm chính (Key Focus):&lt;/b&gt;&lt;br&gt;• Bảo vệ trẻ em (Child Safety)&lt;br&gt;• Bảo mật dữ liệu (Data Privacy)&lt;br&gt;• Trải nghiệm Học tập (UX)&lt;br&gt;• Khả năng mở rộng (Scalability)" vertex="1">
+          <mxGeometry height="100" width="220" x="1280" y="1000" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

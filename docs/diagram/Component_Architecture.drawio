@@ -1,0 +1,100 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0" version="28.2.9">
+  <diagram name="EduHealth Component Architecture" id="EduHealth_Comp_V1">
+    <mxGraphModel dx="2633" dy="1427" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- MAIN CONTAINER -->
+        <mxCell id="container" value="Nền tảng Tích hợp EduHealth (Integrated Platform)" style="swimlane;html=1;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeLast=0;container=1;fontSize=16;fontStyle=1;align=center;rounded=1;strokeWidth=2;fillColor=#f5f5f5;strokeColor=#666666;" parent="1" vertex="1">
+          <mxGeometry x="40" y="40" width="1200" height="900" as="geometry" />
+        </mxCell>
+
+        <!-- LEFT GROUP: Edu Core -->
+        <mxCell id="edu_group" value="Edu &amp; Admin Components&#xa;(Vùng Giáo dục &amp; Quản trị)" style="swimlane;html=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeLast=0;container=1;fontSize=13;fontStyle=1;align=center;rounded=1;strokeWidth=1;fillColor=#ffffff;strokeColor=#999999;" parent="container" vertex="1">
+          <mxGeometry x="20" y="60" width="300" height="780" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="comp_user_mgmt" value="User Mgmt &amp; Profile API" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;arcSize=10;fontSize=12;" parent="edu_group" vertex="1">
+          <mxGeometry x="10" y="40" width="280" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="comp_lms_core" value="LMS Core API (Khóa học/Điểm)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;arcSize=10;fontSize=12;" parent="edu_group" vertex="1">
+          <mxGeometry x="10" y="100" width="280" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="comp_payment" value="Payment Gateway API (Học phí)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;arcSize=10;fontSize=12;" parent="edu_group" vertex="1">
+          <mxGeometry x="10" y="160" width="280" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="comp_content_mod" value="Content Moderation API (Kiểm duyệt)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;arcSize=10;fontSize=12;" parent="edu_group" vertex="1">
+          <mxGeometry x="10" y="220" width="280" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="comp_gamification" value="Gamification &amp; Rewards API" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;arcSize=10;fontSize=12;" parent="edu_group" vertex="1">
+          <mxGeometry x="10" y="280" width="280" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="comp_analytics" value="Reporting &amp; Analytics API" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;arcSize=10;fontSize=12;" parent="edu_group" vertex="1">
+          <mxGeometry x="10" y="340" width="280" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="comp_notification" value="Notification Service (Push/Email)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;arcSize=10;fontSize=12;" parent="edu_group" vertex="1">
+          <mxGeometry x="10" y="400" width="280" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="comp_support" value="Helpdesk &amp; Support API" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;arcSize=10;fontSize=12;" parent="edu_group" vertex="1">
+          <mxGeometry x="10" y="460" width="280" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- MIDDLE: KAFKA -->
+        <mxCell id="kafka" value="Event Bus Backbone (Kafka/RabbitMQ)&#xa;[Async Data Sync &amp; Logging]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;arcSize=10;fontSize=12;align=center;verticalAlign=middle;fontStyle=1" parent="container" vertex="1">
+          <mxGeometry x="340" y="60" width="300" height="780" as="geometry" />
+        </mxCell>
+
+        <!-- RIGHT GROUP: Secure Health & AI -->
+        <mxCell id="health_group" value="Secure Health &amp; AI Components&#xa;(Vùng Y tế &amp; AI Bảo mật)" style="swimlane;html=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeLast=0;container=1;fontSize=13;fontStyle=1;align=center;rounded=1;strokeWidth=1;fillColor=#ffffff;strokeColor=#999999;" parent="container" vertex="1">
+          <mxGeometry x="660" y="60" width="300" height="780" as="geometry" />
+        </mxCell>
+
+        <mxCell id="comp_secure_vault" value="Secure Health Vault API&#xa;(Lưu trữ Hồ sơ Y tế Mã hóa)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;arcSize=10;fontSize=12;" parent="health_group" vertex="1">
+          <mxGeometry x="10" y="40" width="280" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="comp_ai_gateway" value="AI Chatbot Gateway&#xa;(LLM Integration/Dialogflow)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;arcSize=10;fontSize=12;" parent="health_group" vertex="1">
+          <mxGeometry x="10" y="110" width="280" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="comp_telehealth" value="Telehealth Connector API&#xa;(Kết nối Bệnh viện/Video Call)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;arcSize=10;fontSize=12;" parent="health_group" vertex="1">
+          <mxGeometry x="10" y="180" width="280" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="comp_anonymizer" value="Data Anonymization Engine&#xa;(Ẩn danh hóa dữ liệu)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;arcSize=10;fontSize=12;" parent="health_group" vertex="1">
+          <mxGeometry x="10" y="250" width="280" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="comp_consent" value="Consent Management API&#xa;(Quản lý Đồng thuận Phụ huynh)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;arcSize=10;fontSize=12;" parent="health_group" vertex="1">
+          <mxGeometry x="10" y="320" width="280" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="comp_risk_health" value="Health Risk Analysis API&#xa;(Phân tích rủi ro tâm lý)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;arcSize=10;fontSize=12;" parent="health_group" vertex="1">
+          <mxGeometry x="10" y="390" width="280" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="comp_training" value="Model Training Pipeline&#xa;(Huấn luyện AI)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;arcSize=10;fontSize=12;" parent="health_group" vertex="1">
+          <mxGeometry x="10" y="460" width="280" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- CONNECTIONS -->
+        <!-- Edu -> Kafka -->
+        <mxCell id="edge_edu1" value="User Events" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.1;jettySize=auto;orthogonalLoop=1;fontSize=10;" parent="container" source="comp_user_mgmt" target="kafka" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_edu2" value="Activity Logs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.2;jettySize=auto;orthogonalLoop=1;fontSize=10;" parent="container" source="comp_lms_core" target="kafka" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Health -> Kafka -->
+        <mxCell id="edge_health1" value="Sync Consent" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0;exitY=0.5;entryX=1;entryY=0.45;jettySize=auto;orthogonalLoop=1;fontSize=10;" parent="container" source="comp_consent" target="kafka" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_health2" value="Alert Triggers" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0;exitY=0.5;entryX=1;entryY=0.55;jettySize=auto;orthogonalLoop=1;fontSize=10;" parent="container" source="comp_risk_health" target="kafka" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Integration (Dashed) -->
+        <mxCell id="int_edge" value="Secure API Calls" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.8;entryX=0;entryY=0.8;dashed=1;jettySize=auto;orthogonalLoop=1;fontSize=10;" parent="container" source="edu_group" target="health_group" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

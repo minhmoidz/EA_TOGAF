@@ -1,0 +1,163 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0" version="29.2.4">
+  <diagram name="EduHealth Refined Architecture" id="EduHealth_Arch_V3">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2200" pageHeight="1600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- HEADER -->
+        <mxCell id="title" value="Mô hình Kiến trúc Phân lớp EduHealth (EduHealth Layered Architecture)" style="text;fontSize=24;fontStyle=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;" parent="1" vertex="1">
+          <mxGeometry x="60" y="30" width="1400" height="40" as="geometry" />
+        </mxCell>
+        
+        <!-- BUSINESS LAYER -->
+        <mxCell id="businessGroup" value="Lớp Nghiệp vụ (Business Layer)" style="group;verticalAlign=top;align=left;fontSize=14;fontStyle=1;spacingTop=-10;" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="100" y="80" width="1320" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="bg_bus" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;opacity=40;" parent="businessGroup" vertex="1">
+            <mxGeometry width="1320" height="180" as="geometry" />
+        </mxCell>
+
+        <mxCell id="client" value="Học sinh &amp; Phụ huynh" style="shape=archimate3.businessActor;html=1;whiteSpace=wrap;fillColor=#ffff80;strokeColor=#000000;fontStyle=1" parent="businessGroup" vertex="1">
+          <mxGeometry x="60" y="50" width="140" height="80" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="bank" value="Hệ thống Giáo dục&#xa;(Nhà trường)" style="shape=archimate3.businessActor;html=1;whiteSpace=wrap;fillColor=#ffff80;strokeColor=#000000;" parent="businessGroup" vertex="1">
+          <mxGeometry x="360" y="50" width="140" height="80" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="vendor" value="Hệ thống Tư vấn&#xa;(AI &amp; Chuyên gia)" style="shape=archimate3.businessActor;html=1;whiteSpace=wrap;fillColor=#ffff80;strokeColor=#000000;" parent="businessGroup" vertex="1">
+          <mxGeometry x="800" y="50" width="140" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="web3Service" value="Dịch vụ Sức khỏe Số&#xa;(Tư vấn, Hồ sơ, Bảo mật)" style="shape=archimate3.businessService;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1" parent="businessGroup" vertex="1">
+          <mxGeometry x="1060" y="50" width="200" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Business Flows -->
+        <mxCell id="rel_b1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;" parent="businessGroup" source="client" target="bank" edge="1">
+           <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_b2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;" parent="businessGroup" source="client" target="vendor" edge="1">
+           <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="130" y="160"/><mxPoint x="870" y="160"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="rel_b3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;" parent="businessGroup" source="vendor" target="web3Service" edge="1">
+           <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- APPLICATION LAYER -->
+        <mxCell id="appGroup" value="Lớp Ứng dụng (Application Layer)" style="group;verticalAlign=top;align=left;fontSize=14;fontStyle=1;spacingTop=-10;" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="100" y="300" width="1320" height="320" as="geometry" />
+        </mxCell>
+        <mxCell id="bg_app" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5fe;strokeColor=#6c8ebf;opacity=40;" parent="appGroup" vertex="1">
+            <mxGeometry width="1320" height="320" as="geometry" />
+        </mxCell>
+
+        <!-- LEFT: Operational Zone (Education) -->
+        <mxCell id="coreBanking" value="LMS Core System&#xa;(Quản lý Học tập)" style="shape=archimate3.applicationComponent;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#000000;" parent="appGroup" vertex="1">
+          <mxGeometry x="60" y="60" width="180" height="80" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="crm" value="Identity &amp; Profile&#xa;(Quản lý PII/Consent)" style="shape=archimate3.applicationComponent;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#000000;" parent="appGroup" vertex="1">
+          <mxGeometry x="60" y="180" width="180" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- CENTER: Integration -->
+        <mxCell id="apiGateway" value="API Gateway&#xa;(Auth &amp; Routing)" style="shape=archimate3.applicationInterface;html=1;whiteSpace=wrap;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1" parent="appGroup" vertex="1">
+          <mxGeometry x="360" y="120" width="140" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- RIGHT: Secure Zone (Health & AI) -->
+        <mxCell id="secureZoneLabel" value="SECURE HEALTH ZONE (Vùng Bảo mật)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontStyle=1;fontColor=#006600;" parent="appGroup" vertex="1">
+            <mxGeometry x="550" y="20" width="700" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="sepLine" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#009900;strokeWidth=2;" parent="appGroup" edge="1">
+            <mxGeometry width="50" height="50" relative="1" as="geometry">
+                <mxPoint x="530" y="300" as="sourcePoint"/>
+                <mxPoint x="530" y="40" as="targetPoint"/>
+            </mxGeometry>
+        </mxCell>
+
+        <mxCell id="web3Gateway" value="Secure AI Gateway&#xa;(Cổng Bảo mật AI)" style="shape=archimate3.applicationComponent;html=1;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#000000;fontStyle=1" parent="appGroup" vertex="1">
+          <mxGeometry x="580" y="60" width="180" height="80" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="custody" value="Secure Health Vault&#xa;(Kho Dữ liệu Mã hóa)" style="shape=archimate3.applicationComponent;html=1;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#000000;fontStyle=1" parent="appGroup" vertex="1">
+          <mxGeometry x="580" y="180" width="180" height="80" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="web3Ledger" value="Audit Trail &amp; Logs&#xa;(Nhật ký Tuân thủ)" style="shape=archimate3.applicationComponent;html=1;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#000000;" parent="appGroup" vertex="1">
+          <mxGeometry x="820" y="120" width="160" height="80" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="amlAdapter" value="Data Anonymizer&#xa;(Ẩn danh hóa)" style="shape=archimate3.applicationComponent;html=1;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#000000;" parent="appGroup" vertex="1">
+          <mxGeometry x="1060" y="60" width="180" height="80" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="tokenization" value="AI Chatbot Engine&#xa;(Xử lý ngôn ngữ tự nhiên)" style="shape=archimate3.applicationComponent;html=1;whiteSpace=wrap;fillColor=#ffccbc;strokeColor=#000000;" parent="appGroup" vertex="1">
+          <mxGeometry x="1060" y="180" width="180" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- TECHNOLOGY LAYER -->
+        <mxCell id="techGroup" value="Lớp Công nghệ (Technology Layer)" style="group;verticalAlign=top;align=left;fontSize=14;fontStyle=1;spacingTop=-10;" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="100" y="660" width="1320" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="bg_tech" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;opacity=40;" parent="techGroup" vertex="1">
+            <mxGeometry width="1320" height="200" as="geometry" />
+        </mxCell>
+
+        <mxCell id="eks" value="Kubernetes Cluster&#xa;(Microservices Runtime)" style="shape=archimate3.technologyNode;html=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#000000;" parent="techGroup" vertex="1">
+          <mxGeometry x="60" y="60" width="220" height="80" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="kafka" value="Event Bus (Kafka)&#xa;(Trục dữ liệu sự kiện)" style="shape=archimate3.technologySystemSoftware;html=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#000000;" parent="techGroup" vertex="1">
+          <mxGeometry x="360" y="60" width="180" height="80" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="vault" value="KMS / Secrets Mgr&#xa;(Quản lý Khóa)" style="shape=archimate3.technologySystemSoftware;html=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#000000;" parent="techGroup" vertex="1">
+          <mxGeometry x="580" y="60" width="180" height="80" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="fireblocks" value="PostgreSQL (Encrypted)&#xa;(DB Lưu trữ)" style="shape=archimate3.technologySystemSoftware;html=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#000000;" parent="techGroup" vertex="1">
+          <mxGeometry x="820" y="60" width="180" height="80" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="blockchain" value="External AI APIs&#xa;(OpenAI/Dialogflow)" style="shape=archimate3.technologyNode;html=1;whiteSpace=wrap;fillColor=#b9f6ca;strokeColor=#000000;" parent="techGroup" vertex="1">
+          <mxGeometry x="1060" y="60" width="180" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Relationships (Orthogonal) -->
+        <mxCell id="rel_flow_1" style="shape=archimate3.flowRelationship;endArrow=archimate;archimateType=flow;html=1;edgeStyle=orthogonalEdgeStyle;entryX=0;entryY=0.5;" parent="1" source="coreBanking" target="apiGateway" edge="1">
+            <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_flow_2" style="shape=archimate3.flowRelationship;endArrow=archimate;archimateType=flow;html=1;edgeStyle=orthogonalEdgeStyle;entryX=0;entryY=0.5;" parent="1" source="apiGateway" target="web3Gateway" edge="1">
+            <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_real_1" style="shape=archimate3.realizationRelationship;endArrow=archimate;archimateType=realization;html=1;edgeStyle=orthogonalEdgeStyle;entryX=0.5;entryY=1;" parent="1" source="web3Gateway" target="web3Service" edge="1">
+            <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="rel_tech_1" style="shape=archimate3.assignmentRelationship;endArrow=archimate;archimateType=assignment;html=1;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" parent="1" source="kafka" target="apiGateway" edge="1">
+            <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="rel_tech_2" style="shape=archimate3.assignmentRelationship;endArrow=archimate;archimateType=assignment;html=1;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" parent="1" source="vault" target="custody" edge="1">
+            <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="rel_flow_3" style="shape=archimate3.flowRelationship;endArrow=archimate;archimateType=flow;html=1;edgeStyle=orthogonalEdgeStyle;" parent="1" source="blockchain" target="tokenization" edge="1">
+            <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="rel_flow_4" style="shape=archimate3.flowRelationship;endArrow=archimate;archimateType=flow;html=1;edgeStyle=orthogonalEdgeStyle;" parent="1" source="amlAdapter" target="tokenization" edge="1">
+            <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+         <mxCell id="rel_flow_5" style="shape=archimate3.flowRelationship;endArrow=archimate;archimateType=flow;html=1;edgeStyle=orthogonalEdgeStyle;" parent="1" source="web3Gateway" target="custody" edge="1">
+            <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

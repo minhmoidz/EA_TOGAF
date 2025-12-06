@@ -1,0 +1,139 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0" version="28.2.9">
+  <diagram name="EduHealth DevOps Pipeline" id="EduHealth_Pipeline_V1">
+    <mxGraphModel dx="1247" dy="676" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="1080" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- Title -->
+        <mxCell id="title" value="Quy trình Triển khai Tự động (DevOps Pipeline) – EduHealth Platform" style="text;fontSize=20;fontStyle=1;align=center;" parent="1" vertex="1">
+          <mxGeometry x="455" y="20" width="700" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- ACTORS & SOURCE -->
+        <mxCell id="dev" value="Đội ngũ Phát triển&#xa;(Developers)" style="rounded=1;whiteSpace=wrap;fillColor=#e3f2fd;strokeColor=#1565c0;fontStyle=1" parent="1" vertex="1">
+          <mxGeometry x="80" y="140" width="140" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="git" value="GitHub Repository&#xa;(Source Code + IaC Terraform)" style="rounded=1;whiteSpace=wrap;fillColor=#e8eaf6;strokeColor=#283593;" parent="1" vertex="1">
+          <mxGeometry x="80" y="300" width="180" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- CI / BUILD STAGE -->
+        <mxCell id="ghActions" value="GitHub Actions&#xa;(CI Workflow &amp; Tests)" style="rounded=1;whiteSpace=wrap;fillColor=#ede7f6;strokeColor=#6a1b9a;fontStyle=1" parent="1" vertex="1">
+          <mxGeometry x="320" y="140" width="180" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="security_scan" value="Bảo mật &amp; Chất lượng&#xa;(SonarQube SAST + Trivy)" style="rounded=1;whiteSpace=wrap;fillColor=#ffcdd2;strokeColor=#c62828;fontStyle=1" parent="1" vertex="1">
+          <mxGeometry x="320" y="250" width="180" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="docker_reg" value="AWS ECR&#xa;(Docker Registry)" style="rounded=1;whiteSpace=wrap;fillColor=#fff3e0;strokeColor=#ef6c00;" parent="1" vertex="1">
+          <mxGeometry x="320" y="360" width="180" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- PROVISIONING & INFRA -->
+        <mxCell id="tf" value="Terraform (IaC)&#xa;Cấp phát Hạ tầng AWS&#xa;(RDS, VPC, Redis)" style="rounded=1;whiteSpace=wrap;fillColor=#e8f5e9;strokeColor=#2e7d32;fontStyle=1" parent="1" vertex="1">
+          <mxGeometry x="580" y="300" width="200" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="vault" value="AWS Secrets Manager&#xa;(Quản lý Khóa &amp; Credentials)" style="rounded=1;whiteSpace=wrap;fillColor=#f1f8e9;strokeColor=#558b2f;" parent="1" vertex="1">
+          <mxGeometry x="580" y="420" width="200" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- CD / DEPLOYMENT -->
+        <mxCell id="helm" value="Helm Charts&#xa;(Cấu hình Ứng dụng)" style="rounded=1;whiteSpace=wrap;fillColor=#fff3e0;strokeColor=#ef6c00;" parent="1" vertex="1">
+          <mxGeometry x="580" y="140" width="180" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="argocd" value="ArgoCD&#xa;(GitOps Controller)" style="rounded=1;whiteSpace=wrap;fillColor=#fff8e1;strokeColor=#f9a825;fontStyle=1" parent="1" vertex="1">
+          <mxGeometry x="840" y="140" width="160" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- RUNTIME ENVIRONMENT -->
+        <mxCell id="k8s" value="AWS EKS Cluster&#xa;(Môi trường Production)" style="rounded=1;whiteSpace=wrap;fillColor=#e1f5fe;strokeColor=#0277bd;fontStyle=1" parent="1" vertex="1">
+          <mxGeometry x="840" y="270" width="220" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="edu_svc" value="EduHealth Microservices&#xa;- LMS Core (Node.js)&#xa;- AI Chatbot Service (Python)&#xa;- Telehealth API&#xa;- Mobile Backend" style="rounded=1;whiteSpace=wrap;fillColor=#f3e5f5;strokeColor=#8e24aa;fontStyle=1;align=left;spacingLeft=10;" parent="1" vertex="1">
+          <mxGeometry x="840" y="420" width="220" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- MONITORING -->
+        <mxCell id="mon" value="Giám sát &amp; Logs&#xa;Prometheus / Grafana&#xa;CloudWatch Logs" style="rounded=1;whiteSpace=wrap;fillColor=#eceff1;strokeColor=#455a64;fontStyle=1" parent="1" vertex="1">
+          <mxGeometry x="500" y="520" width="260" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- FLOW ARROWS -->
+        <!-- 1. Dev -> Git -->
+        <mxCell id="e1" value="1. Push Code / PR" style="endArrow=block;strokeColor=#1565c0;endFill=1;edgeStyle=orthogonalEdgeStyle;fontSize=11;fontStyle=1" parent="1" source="dev" target="git" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- 2. Git -> CI -->
+        <mxCell id="e2" value="2. Trigger CI" style="endArrow=block;strokeColor=#283593;endFill=1;edgeStyle=orthogonalEdgeStyle;fontSize=11;" parent="1" source="git" target="ghActions" edge="1">
+          <mxGeometry relative="1" as="geometry">
+              <Array as="points"><mxPoint x="280" y="335"/><mxPoint x="280" y="175"/></Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 3. CI -> Security -->
+        <mxCell id="e_sec" value="3. Scan Code" style="endArrow=block;strokeColor=#c62828;endFill=1;edgeStyle=orthogonalEdgeStyle;fontSize=11;" parent="1" source="ghActions" target="security_scan" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 4. Security -> Build/Push -->
+        <mxCell id="e_build" value="4. Build &amp; Push Image" style="endArrow=block;strokeColor=#ef6c00;endFill=1;edgeStyle=orthogonalEdgeStyle;fontSize=11;" parent="1" source="security_scan" target="docker_reg" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 5. CI -> Terraform -->
+        <mxCell id="e3" value="5. Infra Provisioning" style="endArrow=block;strokeColor=#2e7d32;endFill=1;edgeStyle=elbowEdgeStyle;fontSize=11;" parent="1" source="ghActions" target="tf" edge="1">
+          <mxGeometry relative="1" as="geometry">
+              <Array as="points"><mxPoint x="520" y="175"/><mxPoint x="520" y="340"/></Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 6. CI -> Helm -->
+        <mxCell id="e4" value="6. Update Charts" style="endArrow=block;strokeColor=#ef6c00;endFill=1;edgeStyle=orthogonalEdgeStyle;fontSize=11;" parent="1" source="ghActions" target="helm" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 7. Helm -> ArgoCD -->
+        <mxCell id="e5" value="7. Auto-sync" style="endArrow=block;strokeColor=#f9a825;endFill=1;edgeStyle=orthogonalEdgeStyle;fontSize=11;" parent="1" source="helm" target="argocd" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 8. ArgoCD -> K8s -->
+        <mxCell id="e6" value="8. GitOps Deploy" style="endArrow=block;strokeColor=#f9a825;endFill=1;edgeStyle=orthogonalEdgeStyle;fontSize=11;strokeWidth=2;" parent="1" source="argocd" target="k8s" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 9. K8s -> Services -->
+        <mxCell id="e7" value="Running" style="endArrow=block;strokeColor=#8e24aa;endFill=1;edgeStyle=orthogonalEdgeStyle;fontSize=10;" parent="1" source="k8s" target="edu_svc" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Auxiliary Flows (Dashed) -->
+        <mxCell id="e8" value="Inject Secrets" style="endArrow=open;dashed=1;strokeColor=#558b2f;endFill=1;edgeStyle=elbowEdgeStyle;fontSize=10;" parent="1" source="vault" target="k8s" edge="1">
+          <mxGeometry relative="1" as="geometry">
+             <Array as="points"><mxPoint x="790" y="450"/><mxPoint x="790" y="315"/></Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e10" value="Metrics" style="endArrow=open;dashed=1;strokeColor=#455a64;endFill=1;edgeStyle=elbowEdgeStyle;fontSize=10;" parent="1" source="k8s" target="mon" edge="1">
+          <mxGeometry relative="1" as="geometry">
+              <Array as="points"><mxPoint x="950" y="380"/><mxPoint x="700" y="560"/></Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="e11" value="App Logs" style="endArrow=open;dashed=1;strokeColor=#455a64;endFill=1;edgeStyle=elbowEdgeStyle;fontSize=10;" parent="1" source="edu_svc" target="mon" edge="1">
+          <mxGeometry relative="1" as="geometry">
+               <Array as="points"><mxPoint x="950" y="560"/></Array>
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,153 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0" version="28.2.8">
+  <diagram name="EduHealth Data Architecture" id="Data_Arch_V1">
+    <mxGraphModel dx="1317" dy="678" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="1650" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- TITLE -->
+        <mxCell id="title" value="&lt;b&gt;Kiến trúc Dữ liệu &amp; Luồng Thông tin (Data Architecture Flow)&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=18;" parent="1" vertex="1">
+            <mxGeometry x="350" y="10" width="550" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- ACTORS / SOURCES -->
+        <mxCell id="user_source" value="&lt;b&gt;Người dùng&lt;/b&gt;&lt;div&gt;(Sinh dữ liệu)&lt;/div&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+          <mxGeometry x="50" y="150" width="30" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="auditor" value="&lt;b&gt;Giám sát Dữ liệu&lt;/b&gt;&lt;div&gt;(Data PO / Auditor)&lt;/div&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#d5e8d4;strokeColor=#82b366;" parent="1" vertex="1">
+          <mxGeometry x="1000" y="40" width="30" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- EXTERNAL DATA CONSUMERS (Right Side) -->
+        <mxCell id="ext_ministry" value="&lt;b&gt;Hệ thống Báo cáo Bộ GD&amp;ĐT&lt;/b&gt;&lt;div&gt;Dữ liệu thống kê tổng hợp&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" parent="1" vertex="1">
+          <mxGeometry x="800" y="220" width="180" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ext_research" value="&lt;b&gt;Tổ chức Nghiên cứu Y tế&lt;/b&gt;&lt;div&gt;Dữ liệu ẩn danh (Anonymized)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" parent="1" vertex="1">
+          <mxGeometry x="800" y="600" width="180" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ext_ai_model" value="&lt;b&gt;External AI Model&lt;/b&gt;&lt;div&gt;Huấn luyện mô hình NLP&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" parent="1" vertex="1">
+          <mxGeometry x="800" y="354" width="180" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- SWIMLANE 1: Operational Data (Education) -->
+        <mxCell id="ops_zone" value="&lt;b&gt;Operational Data Zone&lt;/b&gt; (Dữ liệu Vận hành)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" parent="1" vertex="1">
+          <mxGeometry x="200" y="50" width="280" height="700" as="geometry" />
+        </mxCell>
+
+        <mxCell id="input_data" value="&lt;b&gt;Điểm Thu thập Dữ liệu&lt;/b&gt;&lt;div&gt;(App/Web Forms, Logs)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;" parent="ops_zone" vertex="1">
+          <mxGeometry x="40" y="100" width="180" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="master_data" value="&lt;b&gt;Master Data (SQL)&lt;/b&gt;&lt;div&gt;Thông tin định danh (PII),&lt;br&gt;Tài khoản, Phân quyền&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;" parent="ops_zone" vertex="1">
+          <mxGeometry x="40" y="270" width="180" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="edu_db" value="&lt;b&gt;Education DB&lt;/b&gt;&lt;div&gt;Tiến độ học tập, Điểm số,&lt;br&gt;Chứng chỉ&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;" parent="ops_zone" vertex="1">
+          <mxGeometry x="40" y="370" width="180" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="log_stream" value="&lt;b&gt;Activity Stream (NoSQL)&lt;/b&gt;&lt;div&gt;Logs hành vi, Clickstream&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;" parent="ops_zone" vertex="1">
+          <mxGeometry x="40" y="450" width="180" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- SWIMLANE 2: Sensitive & Analytical Data (Health/AI) -->
+        <mxCell id="secure_zone" value="&lt;b&gt;Secure &amp;amp; Analytical Zone&lt;/b&gt; (Bảo mật cao)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#1e90ff;" parent="1" vertex="1">
+          <mxGeometry x="480" y="50" width="290" height="700" as="geometry" />
+        </mxCell>
+
+        <mxCell id="etl_pipeline" value="&lt;b&gt;ETL &amp;amp; Encryption Pipeline&lt;/b&gt;&lt;div&gt;Mã hóa dữ liệu nhạy cảm&lt;br&gt;trước khi lưu trữ&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;" parent="secure_zone" vertex="1">
+          <mxGeometry x="40" y="100" width="210" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="health_lake" value="&lt;b&gt;Secure Health Lake&lt;/b&gt;&lt;div&gt;Hồ sơ Y tế, Chat logs&lt;br&gt;(Mã hóa AES-256)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;" parent="secure_zone" vertex="1">
+          <mxGeometry x="40" y="200" width="210" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="anonymizer" value="&lt;b&gt;Data Anonymizer&lt;/b&gt;&lt;div&gt;Che giấu danh tính (Masking)&lt;br&gt;phục vụ phân tích&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;" parent="secure_zone" vertex="1">
+          <mxGeometry x="40" y="320" width="210" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="data_warehouse" value="&lt;b&gt;Data Warehouse&lt;/b&gt;&lt;div&gt;Kho dữ liệu tổng hợp&lt;br&gt;phục vụ Báo cáo &amp;amp; AI&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;" parent="secure_zone" vertex="1">
+          <mxGeometry x="40" y="450" width="210" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- CONNECTIONS -->
+
+        <!-- Input Flows -->
+        <mxCell id="c1" value="Nhập liệu" style="endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.5;" parent="1" source="user_source" target="input_data" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Ops Zone Flows -->
+        <mxCell id="c2" value="Lưu PII/Auth" style="endArrow=classic;html=1;rounded=0;" parent="1" source="input_data" target="master_data" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="c3" value="Lưu KQ Học tập" style="endArrow=classic;html=1;rounded=0;" parent="1" source="input_data" target="edu_db" edge="1">
+           <mxGeometry relative="1" as="geometry">
+              <Array as="points"><mxPoint x="150" y="190"/><mxPoint x="150" y="380"/></Array>
+           </mxGeometry>
+        </mxCell>
+
+        <mxCell id="c4" value="Ghi Logs" style="endArrow=classic;html=1;rounded=0;" parent="1" source="input_data" target="log_stream" edge="1">
+           <mxGeometry relative="1" as="geometry">
+              <Array as="points"><mxPoint x="130" y="190"/><mxPoint x="130" y="480"/></Array>
+           </mxGeometry>
+        </mxCell>
+
+        <!-- Cross-Zone Flows (Secure) -->
+        <mxCell id="c5" value="Dữ liệu Nhạy cảm" style="endArrow=classic;html=1;rounded=0;" parent="1" source="input_data" target="etl_pipeline" edge="1">
+           <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="c6" value="Lưu trữ An toàn" style="endArrow=classic;html=1;rounded=0;" parent="1" source="etl_pipeline" target="health_lake" edge="1">
+           <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="c7" value="Liên kết ID (Hash)" style="endArrow=classic;html=1;rounded=0;dashed=1;" parent="1" source="master_data" target="health_lake" edge="1">
+           <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Analytics Flows -->
+        <mxCell id="c8" value="Làm sạch &amp; Ẩn danh" style="endArrow=classic;html=1;rounded=0;" parent="1" source="health_lake" target="anonymizer" edge="1">
+           <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="c9" value="Tổng hợp (Agg)" style="endArrow=classic;html=1;rounded=0;" parent="1" source="anonymizer" target="data_warehouse" edge="1">
+           <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="c10" value="Nạp từ Edu DB" style="endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.5;" parent="1" source="edu_db" target="data_warehouse" edge="1">
+           <mxGeometry relative="1" as="geometry">
+               <Array as="points"><mxPoint x="450" y="400"/><mxPoint x="450" y="555"/></Array>
+           </mxGeometry>
+        </mxCell>
+
+        <!-- External Flows -->
+        <mxCell id="c11" value="Báo cáo (API)" style="endArrow=classic;html=1;rounded=0;" parent="1" source="data_warehouse" target="ext_ministry" edge="1">
+           <mxGeometry relative="1" as="geometry">
+               <Array as="points"><mxPoint x="750" y="555"/><mxPoint x="750" y="250"/></Array>
+           </mxGeometry>
+        </mxCell>
+
+        <mxCell id="c12" value="Dataset Training" style="endArrow=classic;html=1;rounded=0;" parent="1" source="anonymizer" target="ext_ai_model" edge="1">
+           <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="c13" value="Chia sẻ Nghiên cứu" style="endArrow=classic;html=1;rounded=0;" parent="1" source="data_warehouse" target="ext_research" edge="1">
+           <mxGeometry relative="1" as="geometry">
+               <Array as="points"><mxPoint x="750" y="555"/><mxPoint x="750" y="630"/></Array>
+           </mxGeometry>
+        </mxCell>
+
+        <mxCell id="c14" value="Kiểm toán Dữ liệu" style="endArrow=classic;html=1;rounded=0;dashed=1;" parent="1" source="auditor" target="secure_zone" edge="1">
+           <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

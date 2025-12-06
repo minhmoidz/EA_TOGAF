@@ -1,0 +1,152 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0" version="28.2.9">
+  <diagram name="EduHealth STAR Case" id="EduHealth_STAR_V1">
+    <mxGraphModel dx="1693" dy="966" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- TITLE -->
+        <mxCell id="title" value="STAR Case – Giải quyết Xung đột Bảo mật Dữ liệu &amp; AI (Dự án EduHealth)" style="text;fontSize=20;fontStyle=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;" parent="1" vertex="1">
+          <mxGeometry y="20" width="1600" height="40" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="mainContainer" value="" style="swimlane;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cccccc;rounded=1;" parent="1" vertex="1">
+          <mxGeometry x="50" y="80" width="1500" height="926" as="geometry" />
+        </mxCell>
+
+        <!-- HEADER LABELS -->
+        <mxCell id="situationHeader" value="SITUATION (TÌNH HUỐNG)" style="text;fontSize=18;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=top;" parent="mainContainer" vertex="1">
+          <mxGeometry x="60" y="30" width="320" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="taskHeader" value="TASK (NHIỆM VỤ)" style="text;fontSize=18;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=top;" parent="mainContainer" vertex="1">
+          <mxGeometry x="430" y="30" width="320" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="actionHeader" value="ACTION (HÀNH ĐỘNG)" style="text;fontSize=18;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=top;" parent="mainContainer" vertex="1">
+          <mxGeometry x="800" y="30" width="320" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="resultHeader" value="RESULT (KẾT QUẢ)" style="text;fontSize=18;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=top;" parent="mainContainer" vertex="1">
+          <mxGeometry x="1170" y="30" width="320" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- CONTENT BOXES -->
+        <mxCell id="situation" value="&lt;b&gt;Bối cảnh:&lt;/b&gt; Xây dựng nền tảng EduHealth kết hợp Giáo dục &amp; Tư vấn sức khỏe giới tính cho trẻ em.&lt;br&gt;&lt;br&gt;&lt;b&gt;Thách thức Chính:&lt;/b&gt;&lt;br&gt;• Dữ liệu trẻ em &amp; y tế cực kỳ nhạy cảm (Special Category Data)&lt;br&gt;• Cần dữ liệu thật để huấn luyện AI Chatbot tư vấn hiệu quả&lt;br&gt;• Rủi ro vi phạm Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu&lt;br&gt;• Thiếu niềm tin từ Phụ huynh và Bộ GD&amp;ĐT&lt;br&gt;&lt;br&gt;&lt;b&gt;Các bên liên quan:&lt;/b&gt;&lt;br&gt;• Bộ GD&amp;ĐT (Yêu cầu an toàn)&lt;br&gt;• Bộ Y tế (Yêu cầu chính xác)&lt;br&gt;• Phụ huynh (Lo ngại rò rỉ)&lt;br&gt;• Đội ngũ AI (Cần dữ liệu)" style="shape=rectangle;whiteSpace=wrap;html=1;rounded=1;fillColor=#fff2f2;strokeColor=#ffcccc;align=left;fontSize=13;spacingLeft=10;" parent="mainContainer" vertex="1">
+          <mxGeometry x="60" y="70" width="320" height="380" as="geometry" />
+        </mxCell>
+
+        <mxCell id="task" value="&lt;b&gt;Mục tiêu Chính:&lt;/b&gt;&lt;br&gt;• Thiết kế kiến trúc đảm bảo tuân thủ tuyệt đối quy định pháp luật&lt;br&gt;• Vẫn cho phép AI học hỏi mà không lộ danh tính người dùng&lt;br&gt;• Xây dựng cơ chế minh bạch để lấy được sự tin tưởng&lt;br&gt;&lt;br&gt;&lt;b&gt;Sản phẩm bàn giao:&lt;/b&gt;&lt;br&gt;• Kiến trúc Dữ liệu Phân vùng (Dual-Zone)&lt;br&gt;• Quy trình Mã hóa &amp; Ẩn danh hóa (Anonymization Pipeline)&lt;br&gt;• Ma trận RACI về Trách nhiệm Dữ liệu&lt;br&gt;• Báo cáo đánh giá tác động bảo vệ dữ liệu (DPIA)&lt;br&gt;&lt;br&gt;&lt;b&gt;Tiêu chí thành công:&lt;/b&gt;&lt;br&gt;• Được Bộ chủ quản phê duyệt&lt;br&gt;• Không có lỗ hổng bảo mật nghiêm trọng (Pentest passed)" style="shape=rectangle;whiteSpace=wrap;html=1;rounded=1;fillColor=#fff9f0;strokeColor=#ffd699;align=left;fontSize=13;spacingLeft=10;" parent="mainContainer" vertex="1">
+          <mxGeometry x="430" y="70" width="320" height="380" as="geometry" />
+        </mxCell>
+
+        <mxCell id="action" value="&lt;b&gt;Chiến lược Tiếp cận:&lt;/b&gt;&lt;br&gt;• Áp dụng nguyên tắc &quot;Privacy by Design&quot; ngay từ thiết kế&lt;br&gt;• Tách biệt hoàn toàn dữ liệu Định danh (PII) và Dữ liệu Sức khỏe (PHI)&lt;br&gt;&lt;br&gt;&lt;b&gt;Giải pháp Kiến trúc:&lt;/b&gt;&lt;br&gt;• &lt;b&gt;Mô hình Dual-Zone:&lt;/b&gt;&lt;br&gt;  - Operational Zone: Lưu PII (Tên, Lớp) phục vụ đăng nhập&lt;br&gt;  - Secure Zone: Lưu PHI (Hồ sơ tâm lý) đã mã hóa&lt;br&gt;• &lt;b&gt;Cơ chế ETL &amp; Masking:&lt;/b&gt;&lt;br&gt;  - Tự động ẩn danh trước khi đưa vào kho AI Training&lt;br&gt;&lt;br&gt;&lt;b&gt;Quản trị &amp; Chính sách:&lt;/b&gt;&lt;br&gt;• Thiết lập vai trò Data Protection Officer (DPO)&lt;br&gt;• Thực hiện Consent Management (Quản lý đồng thuận) chặt chẽ" style="shape=rectangle;whiteSpace=wrap;html=1;rounded=1;fillColor=#f0f7ff;strokeColor=#a6c5e5;align=left;fontSize=13;spacingLeft=10;" parent="mainContainer" vertex="1">
+          <mxGeometry x="800" y="70" width="320" height="380" as="geometry" />
+        </mxCell>
+
+        <mxCell id="result" value="&lt;b&gt;Kết quả Ngay lập tức:&lt;/b&gt;&lt;br&gt;• Giải quyết được mâu thuẫn giữa Bảo mật và AI&lt;br&gt;• Đạt được sự chấp thuận sơ bộ từ Hội đồng Kiến trúc&lt;br&gt;&lt;br&gt;&lt;b&gt;Lợi ích Định lượng:&lt;/b&gt;&lt;br&gt;• Giảm 90% rủi ro lộ lọt danh tính trẻ em&lt;br&gt;• Tuân thủ 100% Nghị định 13 (tránh phạt vi phạm)&lt;br&gt;• Tăng 40% hiệu suất AI nhờ dữ liệu sạch và an toàn&lt;br&gt;&lt;br&gt;&lt;b&gt;Tác động Chiến lược:&lt;/b&gt;&lt;br&gt;• EduHealth trở thành mô hình mẫu về EdTech an toàn&lt;br&gt;• Tạo niềm tin vững chắc cho phụ huynh và nhà trường&lt;br&gt;• Sẵn sàng mở rộng quy mô quốc gia" style="shape=rectangle;whiteSpace=wrap;html=1;rounded=1;fillColor=#f0fff0;strokeColor=#a5d6a5;align=left;fontSize=13;spacingLeft=10;" parent="mainContainer" vertex="1">
+          <mxGeometry x="1170" y="70" width="320" height="380" as="geometry" />
+        </mxCell>
+
+        <!-- ARCHITECTURE OVERVIEW -->
+        <mxCell id="archSectionHeader" value="Tổng quan Giải pháp Kiến trúc (Solution Architecture Overview)" style="text;fontSize=16;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=top;" parent="mainContainer" vertex="1">
+          <mxGeometry y="470" width="1500" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Node 1: Operational Zone -->
+        <mxCell id="opsZone" value="Operational Zone&lt;br&gt;&lt;font style=&#39;font-size:11px;color:#666666;&#39;&gt;(PII Data: Tên, Email)&lt;/font&gt;" style="shape=rectangle;rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="mainContainer" vertex="1">
+          <mxGeometry x="100" y="520" width="180" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Node 2: Encryption Pipeline -->
+        <mxCell id="encPipeline" value="Encryption Pipeline&lt;br&gt;&lt;font style=&#39;font-size:11px;color:#666666;&#39;&gt;(AES-256 in Transit)&lt;/font&gt;" style="shape=rectangle;rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" parent="mainContainer" vertex="1">
+          <mxGeometry x="320" y="520" width="140" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Node 3: Secure Health Lake -->
+        <mxCell id="healthLake" value="Secure Health Lake&lt;br&gt;&lt;font style=&#39;font-size:11px;color:#666666;&#39;&gt;(Encrypted Medical Data)&lt;/font&gt;" style="shape=rectangle;rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" parent="mainContainer" vertex="1">
+          <mxGeometry x="500" y="520" width="160" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Node 4: Anonymizer -->
+        <mxCell id="anonymizer" value="Data Anonymizer&lt;br&gt;&lt;font style=&#39;font-size:11px;color:#666666;&#39;&gt;(Masking/Hashing)&lt;/font&gt;" style="shape=rectangle;rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" parent="mainContainer" vertex="1">
+          <mxGeometry x="700" y="520" width="160" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Node 5: AI Model -->
+        <mxCell id="aiModel" value="AI Training Set&lt;br&gt;&lt;font style=&#39;font-size:11px;color:#666666;&#39;&gt;(Clean &amp; Safe Data)&lt;/font&gt;" style="shape=rectangle;rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" parent="mainContainer" vertex="1">
+          <mxGeometry x="900" y="520" width="140" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Node 6: IAM -->
+        <mxCell id="iamSystem" value="Consent Mgmt&lt;br&gt;&lt;font style=&#39;font-size:11px;color:#666666;&#39;&gt;(Parental Control)&lt;/font&gt;" style="shape=rectangle;rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" parent="mainContainer" vertex="1">
+          <mxGeometry x="1080" y="520" width="140" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Arrows -->
+        <mxCell id="flow1" style="endArrow=classic;html=1;strokeWidth=2;strokeColor=#6c8ebf;" parent="mainContainer" source="opsZone" target="encPipeline" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow2" style="endArrow=classic;html=1;strokeWidth=2;strokeColor=#d79b00;" parent="mainContainer" source="encPipeline" target="healthLake" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow3" style="endArrow=classic;html=1;strokeWidth=2;strokeColor=#b85450;" parent="mainContainer" source="healthLake" target="anonymizer" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow4" style="endArrow=classic;html=1;strokeWidth=2;strokeColor=#82b366;" parent="mainContainer" source="anonymizer" target="aiModel" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow5" style="endArrow=classic;html=1;strokeWidth=2;strokeColor=#d6b656;dashed=1;" parent="mainContainer" source="iamSystem" target="opsZone" edge="1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1150" y="480"/><mxPoint x="190" y="480"/></Array></mxGeometry>
+        </mxCell>
+
+        <!-- PRINCIPLES -->
+        <mxCell id="principlesHeader" value="Các Nguyên tắc Kiến trúc Chính (Key Principles)" style="text;fontSize=16;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=top;" parent="mainContainer" vertex="1">
+          <mxGeometry y="620" width="1500" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="principle1" value="&lt;b&gt;Data Segregation&lt;/b&gt;&lt;br&gt;Tách biệt PII và PHI" style="shape=rectangle;whiteSpace=wrap;html=1;rounded=1;fillColor=#f0f7ff;strokeColor=#6c8ebf;align=center;fontSize=12;" parent="mainContainer" vertex="1">
+          <mxGeometry x="100" y="670" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="principle2" value="&lt;b&gt;Privacy by Design&lt;/b&gt;&lt;br&gt;Mặc định Mã hóa &amp; Ẩn danh" style="shape=rectangle;whiteSpace=wrap;html=1;rounded=1;fillColor=#fff9f0;strokeColor=#d79b00;align=center;fontSize=12;" parent="mainContainer" vertex="1">
+          <mxGeometry x="350" y="670" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="principle3" value="&lt;b&gt;Child Safety First&lt;/b&gt;&lt;br&gt;Giám sát nội dung AI độc hại" style="shape=rectangle;whiteSpace=wrap;html=1;rounded=1;fillColor=#fff2f2;strokeColor=#b85450;align=center;fontSize=12;" parent="mainContainer" vertex="1">
+          <mxGeometry x="600" y="670" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="principle4" value="&lt;b&gt;Local Compliance&lt;/b&gt;&lt;br&gt;Tuân thủ Nghị định 13/2023" style="shape=rectangle;whiteSpace=wrap;html=1;rounded=1;fillColor=#f0fff0;strokeColor=#82b366;align=center;fontSize=12;" parent="mainContainer" vertex="1">
+          <mxGeometry x="850" y="670" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="principle5" value="&lt;b&gt;Parental Consent&lt;/b&gt;&lt;br&gt;Minh bạch quyền truy cập" style="shape=rectangle;whiteSpace=wrap;html=1;rounded=1;fillColor=#f5f5f5;strokeColor=#666666;align=center;fontSize=12;" parent="mainContainer" vertex="1">
+          <mxGeometry x="1100" y="670" width="200" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- METRICS -->
+        <mxCell id="metricsHeader" value="Chỉ số Tác động Kinh doanh (Metrics)" style="text;fontSize=16;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=top;" parent="mainContainer" vertex="1">
+          <mxGeometry y="750" width="1500" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="metric1" value="&lt;b&gt;Tuân thủ Pháp lý&lt;/b&gt;&lt;br&gt;100% Nghị định 13" style="shape=rectangle;whiteSpace=wrap;html=1;rounded=1;fillColor=#e1f5fe;strokeColor=#4fc3f7;align=center;fontSize=12;" parent="mainContainer" vertex="1">
+          <mxGeometry x="100" y="800" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="metric2" value="&lt;b&gt;Niềm tin Stakeholder&lt;/b&gt;&lt;br&gt;Bộ ngành phê duyệt" style="shape=rectangle;whiteSpace=wrap;html=1;rounded=1;fillColor=#f3e5f5;strokeColor=#ba68c8;align=center;fontSize=12;" parent="mainContainer" vertex="1">
+          <mxGeometry x="300" y="800" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="metric3" value="&lt;b&gt;An toàn Dữ liệu&lt;/b&gt;&lt;br&gt;Zero Data Leakage" style="shape=rectangle;whiteSpace=wrap;html=1;rounded=1;fillColor=#e8f5e8;strokeColor=#66bb6a;align=center;fontSize=12;" parent="mainContainer" vertex="1">
+          <mxGeometry x="500" y="800" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="metric4" value="&lt;b&gt;Khả năng mở rộng AI&lt;/b&gt;&lt;br&gt;Dataset sẵn sàng" style="shape=rectangle;whiteSpace=wrap;html=1;rounded=1;fillColor=#fff3e0;strokeColor=#ffb74d;align=center;fontSize=12;" parent="mainContainer" vertex="1">
+          <mxGeometry x="700" y="800" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="metric5" value="&lt;b&gt;Hiệu năng&lt;/b&gt;&lt;br&gt;Tối ưu luồng dữ liệu" style="shape=rectangle;whiteSpace=wrap;html=1;rounded=1;fillColor=#fce4ec;strokeColor=#f06292;align=center;fontSize=12;" parent="mainContainer" vertex="1">
+          <mxGeometry x="900" y="800" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="metric6" value="&lt;b&gt;Tác động Xã hội&lt;/b&gt;&lt;br&gt;Môi trường an toàn" style="shape=rectangle;whiteSpace=wrap;html=1;rounded=1;fillColor=#e0f2f1;strokeColor=#4db6ac;align=center;fontSize=12;" parent="mainContainer" vertex="1">
+          <mxGeometry x="1100" y="800" width="150" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="footer" value="EduHealth STAR Methodology: Situation → Task → Action → Result | Architecture Decision Record ADR-01 (Data Privacy)" style="text;fontSize=12;fontStyle=0;fillColor=none;strokeColor=none;align=center;verticalAlign=top;" parent="mainContainer" vertex="1">
+          <mxGeometry y="890" width="1500" height="20" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
