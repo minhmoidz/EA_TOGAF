@@ -1,0 +1,163 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0" version="29.2.4">
+  <diagram name="Secure Chat Sequence" id="EduHealth_Seq_01">
+    <mxGraphModel dx="1426" dy="785" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- TITLE -->
+        <mxCell id="title" value="Biểu đồ Tuần tự: Quy trình Tư vấn Ẩn danh &amp; Bảo mật (Secure Anonymous Consultation Flow)" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=16;fontStyle=1" parent="1" vertex="1">
+          <mxGeometry x="250" y="20" width="750" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- LIFELINES (Các đối tượng tham gia) -->
+        <mxCell id="student" value="Học sinh (Mobile App)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;" parent="1" vertex="1">
+          <mxGeometry x="80" y="80" width="120" height="600" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="api_gw" value="API Gateway&#xa;(Auth &amp; Routing)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+          <mxGeometry x="280" y="80" width="120" height="600" as="geometry" />
+        </mxCell>
+
+        <mxCell id="anonymizer" value="Anonymizer Service&#xa;(Module Ẩn danh)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#d5e8d4;strokeColor=#82b366;" parent="1" vertex="1">
+          <mxGeometry x="480" y="80" width="120" height="600" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ai_engine" value="AI Chatbot Engine&#xa;(RAG Model)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#e1d5e7;strokeColor=#9673a6;" parent="1" vertex="1">
+          <mxGeometry x="680" y="80" width="120" height="600" as="geometry" />
+        </mxCell>
+
+        <mxCell id="vault" value="Secure Health Vault&#xa;(Encrypted DB)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#f8cecc;strokeColor=#b85450;" parent="1" vertex="1">
+          <mxGeometry x="880" y="80" width="120" height="600" as="geometry" />
+        </mxCell>
+
+        <!-- MESSAGES (Luồng tương tác) -->
+        
+        <!-- 1. Gửi tin nhắn -->
+        <mxCell id="msg1" value="1. Gửi câu hỏi (HTTPS + JWT)" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" parent="1" source="student" target="api_gw" edge="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="150" y="160" as="sourcePoint" />
+            <mxPoint x="230" y="160" as="targetPoint" />
+            <mxPoint as="offset" />
+            <mxPoint x="0" y="140" as="sourcePoint" />
+            <Array as="points">
+              <mxPoint x="210" y="140" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 2. Xác thực -->
+        <mxCell id="msg2" value="2. Xác thực Token &amp; Consent" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;dashed=1;" parent="1" source="api_gw" target="api_gw" edge="1">
+          <mxGeometry x="0.1667" y="10" width="80" relative="1" as="geometry">
+            <mxPoint x="345" y="160" as="sourcePoint" />
+            <mxPoint x="345" y="190" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="380" y="160" />
+              <mxPoint x="380" y="190" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 3. Chuyển sang ẩn danh -->
+        <mxCell id="msg3" value="3. Chuyển tiếp (Kèm UserID thật)" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" parent="1" source="api_gw" target="anonymizer" edge="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="350" y="220" as="sourcePoint" />
+            <mxPoint x="430" y="220" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="410" y="220" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="msg4" value="4. Hash ID (Tách bỏ PII)" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;dashed=1;" parent="1" source="anonymizer" target="anonymizer" edge="1">
+          <mxGeometry x="0.05" y="10" width="80" relative="1" as="geometry">
+            <mxPoint x="545" y="240" as="sourcePoint" />
+            <mxPoint x="545" y="270" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="580" y="240" />
+              <mxPoint x="580" y="270" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 4. Gửi sang AI (Dữ liệu sạch) -->
+        <mxCell id="msg5" value="5. Gửi câu hỏi (Anonymous ID)" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" parent="1" source="anonymizer" target="ai_engine" edge="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="550" y="300" as="sourcePoint" />
+            <mxPoint x="630" y="300" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="610" y="300" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 5. AI Xử lý -->
+        <mxCell id="msg6" value="6. RAG: Tra cứu &amp; Sinh câu trả lời" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;dashed=1;" parent="1" source="ai_engine" target="ai_engine" edge="1">
+          <mxGeometry x="0.0667" y="10" width="80" relative="1" as="geometry">
+            <mxPoint x="745" y="320" as="sourcePoint" />
+            <mxPoint x="745" y="350" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="780" y="320" />
+              <mxPoint x="780" y="350" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 6. Lưu trữ an toàn -->
+        <mxCell id="msg7" value="7. Lưu Log (Mã hóa AES-256)" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" parent="1" source="ai_engine" target="vault" edge="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="750" y="380" as="sourcePoint" />
+            <mxPoint x="830" y="380" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="810" y="380" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="msg8" value="8. Xác nhận đã lưu" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;rounded=0;" parent="1" source="vault" target="ai_engine" edge="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="830" y="420" as="sourcePoint" />
+            <mxPoint x="750" y="420" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="810" y="420" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 7. Trả lời -->
+        <mxCell id="msg9" value="9. Phản hồi câu trả lời" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;rounded=0;" parent="1" source="ai_engine" target="anonymizer" edge="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="740" y="460" as="sourcePoint" />
+            <mxPoint x="550" y="460" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="640" y="460" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="msg10" value="10. Trả về Client" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;rounded=0;" parent="1" source="anonymizer" target="student" edge="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="540" y="500" as="sourcePoint" />
+            <mxPoint x="140" y="500" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="320" y="500" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- NOTES -->
+        <mxCell id="note1" value="Zone 1: Operational&lt;br&gt;(Biết danh tính thật)" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#ffe6cc;strokeColor=#d79b00;size=15;align=left;" parent="1" vertex="1">
+          <mxGeometry x="100" y="560" width="160" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="note2" value="Zone 2: Secure Health&lt;br&gt;(Chỉ biết Hash ID)" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#d5e8d4;strokeColor=#82b366;size=15;align=left;" parent="1" vertex="1">
+          <mxGeometry x="680" y="560" width="160" height="60" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
